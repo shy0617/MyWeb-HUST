@@ -1,0 +1,758 @@
+
+ <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华中科技大学 - 主页</title>
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', '微软雅黑', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* 按钮样式 */
+        .btn {
+            display: inline-block;
+            background-color: #e63946;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            border: 2px solid #e63946;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: #e63946;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: #003366;
+            border: 2px solid #003366;
+        }
+        
+        .btn-outline:hover {
+            background-color: #003366;
+            color: white;
+        }
+        
+        /* 头部导航 */
+        header {
+            background-color: #003366;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            height: 70px;
+            width: auto;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* 主图区域 */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 51, 102, 0.9)), url('../image/hust-campus1.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+            margin-bottom: 60px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* 特色介绍 */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #003366;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: #e63946;
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-img {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .feature-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .feature-card:hover .feature-img img {
+            transform: scale(1.08);
+        }
+        
+        .feature-content {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .feature-content h3 {
+            color: #003366;
+            margin-bottom: 18px;
+            font-size: 1.5rem;
+        }
+        
+        .feature-content p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+        
+        /* 快速链接部分 */
+        .quick-links {
+            padding: 80px 0;
+            background-color: #f1f5f9;
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .link-card {
+            background-color: white;
+            padding: 35px 30px;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .link-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .link-icon {
+            font-size: 2.5rem;
+            color: #003366;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .link-card h3 {
+            color: #003366;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .link-card p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        /* 新闻/公告部分 */
+        .news {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .news-item {
+            border-left: 4px solid #e63946;
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .news-date {
+            color: #e63946;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .news-item h4 {
+            color: #003366;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .news-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #003366;
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 8px;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 15px;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: #e63946;
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            nav ul {
+                gap: 10px;
+            }
+            
+            nav a {
+                font-size: 1rem;
+                padding: 6px 10px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="../image/hust-logo.png" alt="华中科技大学校徽">
+                    <div class="logo-text">
+                        <h1>华中科技大学</h1>
+                        <p>Huazhong University of Science and Technology</p>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="../index.html" class="active">首页</a></li>
+                        <li><a href="about.html">关于华科</a></li>
+                        <li><a href="history.html">历史沿革</a></li>
+                        <li><a href="campus.html">校园风光</a></li>
+                        <li><a href="majors.html">专业设置</a></li>
+                        <li><a href="achievements.html">科研成果</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- 主图区域 -->
+    <section class="hero">
+        <div class="container">
+            <h2>明德厚学，求是创新</h2>
+            <p>华中科技大学是国家教育部直属的综合性研究型全国重点大学，中央直管副部级高校，位列国家首批"双一流"、"985工程"、"211工程"重点建设高校，被誉为"新中国高等教育发展的缩影"。</p>
+            <div class="cta-buttons">
+                <a href="about.html" class="btn">了解华科</a>
+                <a href="campus.html" class="btn btn-outline">校园导览</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 特色介绍 -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">走进华中大</h2>
+            <p class="section-subtitle">探索中国顶尖大学之一的独特魅力，了解华中科技大学的辉煌成就与卓越贡献</p>
+            
+            <div class="features-grid">
+                <!-- 历史沿革卡片 -->
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <img src="../image/hust-campus2.jpg" alt="华科历史">
+                    </div>
+                    <div class="feature-content">
+                        <h3>历史沿革</h3>
+                        <p>华中科技大学由原华中理工大学、同济医科大学、武汉城市建设学院于2000年合并成立，办学历史最早可追溯至1898年建立的湖北工艺学堂。历经百年发展，已成为中国高等教育的重要力量。</p>
+                        <a href="history.html" class="btn">查看历史</a>
+                    </div>
+                </div>
+                
+                <!-- 校园风光卡片 -->
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <img src="../image/hust-campus3.jpg" alt="校园风光">
+                    </div>
+                    <div class="feature-content">
+                        <h3>校园风光</h3>
+                        <p>校园占地7000余亩，园内树木葱茏，碧草如茵，环境优雅，景色秀丽，绿化覆盖率72%，被誉为"森林式大学"。拥有现代化的教学楼、实验室、图书馆和体育设施，是学习和研究的理想之地。</p>
+                        <a href="campus.html" class="btn">欣赏风光</a>
+                    </div>
+                </div>
+                
+                <!-- 专业设置卡片 -->
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <img src="../image/hust-library.jpg" alt="学科建设">
+                    </div>
+                    <div class="feature-content">
+                        <h3>专业设置</h3>
+                        <p>学校设有109个本科专业，涵盖哲学、经济学、法学、教育学、文学、理学、工学、医学、管理学、艺术学等10大学科门类。拥有48个硕士学位授权一级学科，46个博士学位授权一级学科。</p>
+                        <a href="majors.html" class="btn">查看专业</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 快速链接 -->
+    <section class="quick-links">
+        <div class="container">
+            <h2 class="section-title">快速访问</h2>
+            <p class="section-subtitle">通过以下链接快速访问网站其他重要页面</p>
+            
+            <div class="links-grid">
+                <div class="link-card">
+                    <span class="link-icon">🏫</span>
+                    <h3>关于华科</h3>
+                    <p>了解学校的基本情况、办学理念、组织架构和发展目标</p>
+                    <a href="about.html" class="btn btn-outline">了解更多</a>
+                </div>
+                
+                <div class="link-card">
+                    <span class="link-icon">🏆</span>
+                    <h3>科研成果</h3>
+                    <p>查看学校在科学研究、技术创新方面的重大成就和贡献</p>
+                    <a href="achievements.html" class="btn btn-outline">查看成果</a>
+                </div>
+                
+                <div class="link-card">
+                    <span class="link-icon">📚</span>
+                    <h3>图书馆资源</h3>
+                    <p>访问图书馆的数字资源、藏书信息和学术数据库</p>
+                    <a href="campus.html#library" class="btn btn-outline">访问资源</a>
+                </div>
+                
+                <div class="link-card">
+                    <span class="link-icon">📞</span>
+                    <h3>联系我们</h3>
+                    <p>获取学校的联系方式、地址信息以及各部门的联系方式</p>
+                    <a href="contact.html" class="btn btn-outline">联系学校</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 最新动态 -->
+    <section class="news">
+        <div class="container">
+            <h2 class="section-title">学校动态</h2>
+            <p class="section-subtitle">关注华中科技大学的最新发展、重要新闻和学术活动</p>
+            
+            <div class="news-grid">
+                <div>
+                    <div class="news-item">
+                        <span class="news-date">2023年11月15日</span>
+                        <h4>华中科技大学在人工智能领域取得重大突破</h4>
+                        <p>我校计算机学院研究团队在人工智能基础理论研究方面取得重要进展，相关成果发表于《自然·通讯》期刊。</p>
+                    </div>
+                    
+                    <div class="news-item">
+                        <span class="news-date">2023年10月28日</span>
+                        <h4>学校举行2023年秋季运动会</h4>
+                        <p>华中科技大学2023年秋季运动会在中心体育场隆重举行，来自各学院的5000余名师生参加了各项比赛。</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="news-item">
+                        <span class="news-date">2023年9月12日</span>
+                        <h4>2023级新生开学典礼隆重举行</h4>
+                        <p>学校在光谷体育馆举行2023级新生开学典礼，欢迎8000余名本科新生和10000余名研究生新生加入华中大。</p>
+                    </div>
+                    
+                    <div class="news-item">
+                        <span class="news-date">2023年8月25日</span>
+                        <h4>国际学术交流周活动圆满结束</h4>
+                        <p>为期一周的国际学术交流周吸引了来自全球30多个国家的200多名学者参与，促进了国际学术合作与交流。</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="achievements.html" class="btn">查看更多动态</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>华中科技大学</h3>
+                    <p>地址：湖北省武汉市洪山区珞喻路1037号</p>
+                    <p>邮编：430074</p>
+                    <p>电话：+86-27-87542101</p>
+                    <p>传真：+86-27-87542102</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>网站导航</h3>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">🏠 首页</a></li>
+                        <li><a href="about.html">🏫 关于华科</a></li>
+                        <li><a href="history.html">📜 历史沿革</a></li>
+                        <li><a href="campus.html">🌳 校园风光</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>更多信息</h3>
+                    <ul class="footer-links">
+                        <li><a href="majors.html">📚 专业设置</a></li>
+                        <li><a href="achievements.html">🏆 科研成果</a></li>
+                        <li><a href="contact.html">📞 联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="footer-contact">
+                        <p>邮箱：info@hust.edu.cn</p>
+                        <p>网站：www.hust.edu.cn</p>
+                        <div class="social-links">
+                            <a href="#" class="social-icon">📘</a>
+                            <a href="#" class="social-icon">🐦</a>
+                            <a href="#" class="social-icon">📷</a>
+                            <a href="#" class="social-icon">▶️</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 华中科技大学 版权所有 | 本网页为课程设计作品，仅用于学习目的</p>
+                <p style="margin-top: 10px;">Design by Student | Course Project - Web Design</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // 简单的JavaScript交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为导航链接添加点击效果
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    // 移除所有active类
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    // 为当前点击的链接添加active类
+                    this.classList.add('active');
+                });
+            });
+            
+            // 卡片悬停效果增强
+            const cards = document.querySelectorAll('.feature-card, .link-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transition = 'all 0.4s ease';
+                });
+            });
+            
+            // 返回顶部功能（如果需要的话）
+            const scrollToTop = document.createElement('div');
+            scrollToTop.innerHTML = '⬆';
+            scrollToTop.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                width: 50px;
+                height: 50px;
+                background-color: #003366;
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 24px;
+                cursor: pointer;
+                z-index: 999;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+                opacity: 0;
+                transition: opacity 0.3s;
+            `;
+            
+            document.body.appendChild(scrollToTop);
+            
+            // 显示/隐藏返回顶部按钮
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 500) {
+                    scrollToTop.style.opacity = '1';
+                } else {
+                    scrollToTop.style.opacity = '0';
+                }
+            });
+            
+            // 点击返回顶部
+            scrollToTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
